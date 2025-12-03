@@ -13,7 +13,7 @@ export class PersonaService {
     private readonly personaRepository: Repository<Persona>
   ) {}
 
-  async create(createPersonaDto: CreatePersonaDto) {
+  async create(createPersonaDto: CreatePersonaDto): Promise<Persona> {
     const nuevo =  this.personaRepository.create({
       paterno: createPersonaDto.paterno,
       materno: createPersonaDto.materno ?? '',

@@ -35,7 +35,7 @@ export class EstudianteService {
       where: {id}
     });
     if (!estudiante) {
-      throw new NotFoundException(`Estudiante con id ${id} no encontrada`);
+      throw new NotFoundException(`Estudiante con id ${id} no encontrado`);
     }
     return estudiante;
   }

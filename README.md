@@ -1,98 +1,176 @@
-<p align="center">
-  <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="120" alt="Nest Logo" /></a>
-</p>
+### NODE API REST DIPLOMADO MODULO 2
+![NestJS](https://nestjs.com/img/logo-small.svg "NestJS")
 
-[circleci-image]: https://img.shields.io/circleci/build/github/nestjs/nest/master?token=abc123def456
-[circleci-url]: https://circleci.com/gh/nestjs/nest
+- Desarrollar una API para la gestión de Personas y Estudiantes.
+- Para base de datos se utiliza PostgreSQL (o la configurada) y TypeORM.
+- El proyecto cuenta con su respectivo CRUD para ambas entidades.
+- A continuación se encontrará una secuencia de los request o los endpoint para que puedan usar la API.
+- **El puerto que se está utilizando es el 3000**
 
-  <p align="center">A progressive <a href="http://nodejs.org" target="_blank">Node.js</a> framework for building efficient and scalable server-side applications.</p>
-    <p align="center">
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/v/@nestjs/core.svg" alt="NPM Version" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/l/@nestjs/core.svg" alt="Package License" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/dm/@nestjs/common.svg" alt="NPM Downloads" /></a>
-<a href="https://circleci.com/gh/nestjs/nest" target="_blank"><img src="https://img.shields.io/circleci/build/github/nestjs/nest/master" alt="CircleCI" /></a>
-<a href="https://discord.gg/G7Qnnhy" target="_blank"><img src="https://img.shields.io/badge/discord-online-brightgreen.svg" alt="Discord"/></a>
-<a href="https://opencollective.com/nest#backer" target="_blank"><img src="https://opencollective.com/nest/backers/badge.svg" alt="Backers on Open Collective" /></a>
-<a href="https://opencollective.com/nest#sponsor" target="_blank"><img src="https://opencollective.com/nest/sponsors/badge.svg" alt="Sponsors on Open Collective" /></a>
-  <a href="https://paypal.me/kamilmysliwiec" target="_blank"><img src="https://img.shields.io/badge/Donate-PayPal-ff3f59.svg" alt="Donate us"/></a>
-    <a href="https://opencollective.com/nest#sponsor"  target="_blank"><img src="https://img.shields.io/badge/Support%20us-Open%20Collective-41B883.svg" alt="Support us"></a>
-  <a href="https://twitter.com/nestframework" target="_blank"><img src="https://img.shields.io/twitter/follow/nestframework.svg?style=social&label=Follow" alt="Follow us on Twitter"></a>
-</p>
-  <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
-  [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
+#### Datos del Estudiante
+###### Nombre: Arista Huanca Josue Israel
+###### Curso: 2º Sistemas Complementario
 
-## Description
+---
 
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
+# PERSONA
 
-## Project setup
+## 1. Crear una persona en base de datos
+```http
+POST http://localhost:3000/api/v1/persona
+** Envío del JSON **
+{
+    "paterno": "Perez",
+    "materno": "Gomez",
+    "nombres": "Juan",
+    "fechanacimiento": "1990-01-01",
+    "direccion": "Av. Siempre Viva 123",
+    "telefono": 70012345
+}
 
-```bash
-$ npm install
+** Respuesta **
+{
+    "id": 1,
+    "nombre": "Juan",
+    "apellido": "Perez"
+}
 ```
+- **400 Bad Request**: Datos inválidos o faltantes (mensajes en español).
+- **201 Created**: Persona creada exitosamente.
 
-## Compile and run the project
-
-```bash
-# development
-$ npm run start
-
-# watch mode
-$ npm run start:dev
-
-# production mode
-$ npm run start:prod
+## 2. Obtener la lista de todas las personas
+```http
+GET http://localhost:3000/api/v1/persona
+** Respuesta del JSON **
+[
+    {
+        "id": 1,
+        "nombre": "Juan",
+        "apellido": "Perez"
+    },
+    {
+        "id": 2,
+        "nombre": "Maria",
+        "apellido": "Lopez"
+    }
+]
 ```
+- **200 OK**: Petición exitosa.
 
-## Run tests
-
-```bash
-# unit tests
-$ npm run test
-
-# e2e tests
-$ npm run test:e2e
-
-# test coverage
-$ npm run test:cov
+## 3. Buscar una persona y obtener detalles por ID
+```http
+GET http://localhost:3000/api/v1/persona/1
+** Respuesta del JSON **
+{
+    "id": 1,
+    "nombre": "Juan",
+    "apellido": "Perez"
+}
 ```
+- **404 Not Found**: Persona no encontrada.
+- **200 OK**: Persona encontrada.
 
-## Deployment
+## 4. Actualizar los datos de una persona por ID
+```http
+PATCH http://localhost:3000/api/v1/persona/1
+** JSON Enviado **
+{
+    "nombres": "Juan Carlos",
+    "telefono": 77777777
+}
 
-When you're ready to deploy your NestJS application to production, there are some key steps you can take to ensure it runs as efficiently as possible. Check out the [deployment documentation](https://docs.nestjs.com/deployment) for more information.
-
-If you are looking for a cloud-based platform to deploy your NestJS application, check out [Mau](https://mau.nestjs.com), our official platform for deploying NestJS applications on AWS. Mau makes deployment straightforward and fast, requiring just a few simple steps:
-
-```bash
-$ npm install -g @nestjs/mau
-$ mau deploy
+** Respuesta JSON **
+{
+    "id": 1,
+    "nombre": "Juan Carlos",
+    "apellido": "Perez"
+}
 ```
+- **404 Not Found**: Persona no encontrada.
+- **200 OK**: Persona actualizada correctamente.
 
-With Mau, you can deploy your application in just a few clicks, allowing you to focus on building features rather than managing infrastructure.
+## 5. Eliminar una persona por ID
+```http
+DELETE http://localhost:3000/api/v1/persona/1
+** Respuesta **
+(Sin contenido o 200 OK)
+```
+- **404 Not Found**: Persona no encontrada.
+- **200 OK**: Persona eliminada.
 
-## Resources
+---
 
-Check out a few resources that may come in handy when working with NestJS:
+# ESTUDIANTE
 
-- Visit the [NestJS Documentation](https://docs.nestjs.com) to learn more about the framework.
-- For questions and support, please visit our [Discord channel](https://discord.gg/G7Qnnhy).
-- To dive deeper and get more hands-on experience, check out our official video [courses](https://courses.nestjs.com/).
-- Deploy your application to AWS with the help of [NestJS Mau](https://mau.nestjs.com) in just a few clicks.
-- Visualize your application graph and interact with the NestJS application in real-time using [NestJS Devtools](https://devtools.nestjs.com).
-- Need help with your project (part-time to full-time)? Check out our official [enterprise support](https://enterprise.nestjs.com).
-- To stay in the loop and get updates, follow us on [X](https://x.com/nestframework) and [LinkedIn](https://linkedin.com/company/nestjs).
-- Looking for a job, or have a job to offer? Check out our official [Jobs board](https://jobs.nestjs.com).
+## 6. Crear un estudiante en base de datos
+```http
+POST http://localhost:3000/api/v1/estudiante
+** Envío del JSON **
+{
+    "planestudio": "Ingeniería de Sistemas",
+    "personaId": 1
+}
 
-## Support
+** Respuesta **
+{
+    "id": 1,
+    "planestudio": "Ingeniería de Sistemas",
+    "personaId": 1
+}
+```
+- **400 Bad Request**: Datos inválidos o Persona no encontrada.
+- **201 Created**: Estudiante creado.
 
-Nest is an MIT-licensed open source project. It can grow thanks to the sponsors and support by the amazing backers. If you'd like to join them, please [read more here](https://docs.nestjs.com/support).
+## 7. Obtener la lista de todos los estudiantes
+```http
+GET http://localhost:3000/api/v1/estudiante
+** Respuesta del JSON **
+[
+    {
+        "id": 1,
+        "planestudio": "Ingeniería de Sistemas",
+        "personaId": 1
+    }
+]
+```
+- **200 OK**: Petición exitosa.
 
-## Stay in touch
+## 8. Buscar un estudiante y obtener detalles por ID
+```http
+GET http://localhost:3000/api/v1/estudiante/1
+** Respuesta del JSON **
+{
+    "id": 1,
+    "planestudio": "Ingeniería de Sistemas",
+    "personaId": 1
+}
+```
+- **404 Not Found**: Estudiante no encontrado.
+- **200 OK**: Estudiante encontrado.
 
-- Author - [Kamil Myśliwiec](https://twitter.com/kammysliwiec)
-- Website - [https://nestjs.com](https://nestjs.com/)
-- Twitter - [@nestframework](https://twitter.com/nestframework)
+## 9. Actualizar los datos de un estudiante por ID
+```http
+PATCH http://localhost:3000/api/v1/estudiante/1
+** JSON Enviado **
+{
+    "planestudio": "Ingeniería Industrial"
+}
 
-## License
+** Respuesta JSON **
+{
+    "id": 1,
+    "planestudio": "Ingeniería Industrial",
+    "personaId": 1
+}
+```
+- **404 Not Found**: Estudiante no encontrado.
+- **200 OK**: Estudiante actualizado correctamente.
 
-Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
+## 10. Eliminar un estudiante por ID
+```http
+DELETE http://localhost:3000/api/v1/estudiante/1
+** Respuesta **
+(Sin contenido o 200 OK)
+```
+- **404 Not Found**: Estudiante no encontrado.
+- **200 OK**: Estudiante eliminado.
